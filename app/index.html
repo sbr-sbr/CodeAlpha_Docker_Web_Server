@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha | Docker Web Server</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">CodeAlpha · Task 4</div>
+      <h1>Docker Web Server</h1>
+      <p class="subtitle">
+        A production-style Nginx web server running inside a Docker container,
+        demonstrating containerization, health checks, and lifecycle management.
+      </p>
+      <a href="#features" class="btn">Explore Features</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Features -->
+    <section id="features" class="section">
+      <h2 class="section-title">What's Inside</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🐳</div>
+          <h3>Docker Container</h3>
+          <p>
+            The entire web server runs inside an isolated Docker container built
+            from the official <code>nginx:alpine</code> base image, keeping the
+            footprint small and reproducible.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h3>Custom Nginx Config</h3>
+          <p>
+            A hand-written Nginx server block serves static assets on port
+            <strong>8081</strong>, with gzip compression, correct MIME types,
+            and a <code>/health</code> endpoint for liveness checks.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">❤️</div>
+          <h3>Health Checks</h3>
+          <p>
+            Docker Compose runs an HTTP health check every 10 s against the
+            <code>/health</code> path. The container is marked
+            <em>healthy</em> only after three consecutive successes.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Restart Policy</h3>
+          <p>
+            The <code>restart: unless-stopped</code> policy keeps the server
+            running across host reboots and transient failures without manual
+            intervention.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>Makefile Lifecycle</h3>
+          <p>
+            A <code>Makefile</code> wraps every container operation — build,
+            run, stop, restart, logs, health, clean — into single-word
+            commands so you never have to remember long Docker flags.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📜</div>
+          <h3>Lifecycle Script</h3>
+          <p>
+            <code>lifecycle.sh</code> walks through every Docker and
+            Docker Compose command hands-on: pull, build, run, inspect,
+            exec, logs, stop, rm, and cleanup.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section alt">
+      <h2 class="section-title">Architecture</h2>
+      <div class="arch-grid">
+        <div class="arch-box">
+          <h4>Host Machine</h4>
+          <p>Port <strong>8081</strong> → container port <strong>80</strong></p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box highlight">
+          <h4>Docker Container</h4>
+          <p>nginx:alpine · port 80</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box">
+          <h4>Static Assets</h4>
+          <p>Served from <code>/usr/share/nginx/html</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick start -->
+    <section class="section">
+      <h2 class="section-title">Quick Start</h2>
+      <div class="code-block">
+        <pre><code># Clone the repository
+git clone https://github.com/&lt;your-username&gt;/CodeAlpha_Docker_Web_Server.git
+cd CodeAlpha_Docker_Web_Server
+
+# Build and start the container
+make build
+make run
+
+# Open in browser
+open http://localhost:8081
+
+# Check container health
+make health</code></pre>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="section alt">
+      <h2 class="section-title">Tech Stack</h2>
+      <ul class="tech-list">
+        <li><span class="tag">Docker</span> Container runtime</li>
+        <li><span class="tag">Docker Compose</span> Multi-container orchestration &amp; health checks</li>
+        <li><span class="tag">Nginx Alpine</span> Lightweight, high-performance web server</li>
+        <li><span class="tag">HTML5 / CSS3</span> Static web application</li>
+        <li><span class="tag">Makefile</span> Developer ergonomics &amp; lifecycle management</li>
+        <li><span class="tag">Bash</span> Automated container lifecycle demonstration</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Built for <strong>CodeAlpha DevOps Internship — Task 4</strong> ·
+      <a href="https://github.com/riles1670/CodeAlpha_Docker_Web_Server" target="_blank" rel="noopener">GitHub Repository</a>
+    </p>
+  </footer>
+</body>
+</html>

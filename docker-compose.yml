@@ -1,0 +1,65 @@
+# =============================================================
+#  docker-compose.yml — CodeAlpha Docker Web Server
+#
+#  Usage:
+#    docker compose up -d       # start in background
+#    docker compose down        # stop and remove containers
+#    docker compose logs -f     # follow logs
+#    docker compose ps          # check status and health
+# =============================================================
+
+services:
+  web:
+    # Build from local Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+
+    # Tag the resulting image
+    image: codealpha-web:latest
+
+    # Give the container a fixed, predictable name
+    container_name: codealpha-web
+
+    # Map host port 8081 → container port 80
+    # (port 8080 is already in use on the host)
+    ports:
+      - "8081:80"
+
+    # Restart automatically unless the user explicitly stops it
+    restart: unless-stopped
+
+    # Health check that Docker Compose tracks
+    # wget is bundled in nginx:alpine; no extra tools needed.
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # Resource limits to prevent runaway memory / CPU usage
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
+        reservations:
+          cpus: "0.1"
+          memory: 32M
+
+    # Named volume for Nginx logs (persisted across restarts)
+    volumes:
+      - nginx_logs:/var/log/nginx
+
+    # Meaningful labels
+    labels:
+      - "com.codealpha.project=docker-web-server"
+      - "com.codealpha.task=4"
+      - "com.codealpha.maintainer=intern"
+
+# Persist Nginx access and error logs
+volumes:
+  nginx_logs:
+    driver: local
